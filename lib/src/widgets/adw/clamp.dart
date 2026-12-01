@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AdwClamp extends StatefulWidget {
   const AdwClamp({
@@ -8,8 +8,8 @@ class AdwClamp extends StatefulWidget {
     this.padding = EdgeInsets.zero,
     this.margin = const EdgeInsets.all(14),
     this.center = true,
-  })  : isScrollable = false,
-        controller = null;
+  }) : isScrollable = false,
+       controller = null;
 
   const AdwClamp.scrollable({
     super.key,

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AdwActionRow extends StatelessWidget {
   const AdwActionRow({
@@ -54,8 +54,9 @@ class AdwActionRow extends StatelessWidget {
           : null,
       onTap: onActivated,
       title: Text(title),
-      subtitle:
-          subtitle != null && subtitle!.isNotEmpty ? Text(subtitle!) : null,
+      subtitle: subtitle != null && subtitle!.isNotEmpty
+          ? Text(subtitle!)
+          : null,
       trailing: end,
     );
   }

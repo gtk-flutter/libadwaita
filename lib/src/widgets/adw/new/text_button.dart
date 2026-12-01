@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 @Deprecated('Use [AdwButton] widget instead')
 class AdwTextButton extends StatelessWidget {

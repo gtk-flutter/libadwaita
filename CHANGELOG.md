@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.0.0
+
+* Require Flutter >=3.47.0 / Dart >=3.13.0 and migrate to `package:material_ui`
+* Replace deprecated `MaterialState`, `Color.withOpacity`, and `ColorScheme.background` APIs
+* Update `package_info_plus` constraint to `>=8.0.0 <11.0.0` and remove `universal_io` dependency
+
 ## 2.0.2
 
 * Fix for automatically position window buttons property

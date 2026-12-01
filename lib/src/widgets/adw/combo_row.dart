@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:libadwaita/libadwaita.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:popover_gtk/popover_gtk.dart';
 
 class AdwComboRow extends StatefulWidget {
@@ -155,12 +155,7 @@ class _AdwComboButtonState extends State<AdwComboButton> {
       context: context,
       arrowHeight: 14,
       barrierColor: Colors.transparent,
-      shadow: [
-        BoxShadow(
-          color: context.borderColor,
-          blurRadius: 6,
-        ),
-      ],
+      shadow: [BoxShadow(color: context.borderColor, blurRadius: 6)],
       bodyBuilder: (_) => SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,

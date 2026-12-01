@@ -1,7 +1,7 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
 import 'package:libadwaita/libadwaita.dart';
+import 'package:material_ui/material_ui.dart';
 
 class WindowCaptionButtonIcon extends StatelessWidget {
   const WindowCaptionButtonIcon({
@@ -38,24 +38,24 @@ class WindowCaptionButton extends StatefulWidget {
       _lightButtonBgColorScheme = _ButtonBgColorScheme(
         normal: Colors.transparent,
         hovered: const Color(0xffC42B1C),
-        pressed: const Color(0xffC42B1C).withOpacity(0.9),
+        pressed: const Color(0xffC42B1C).withValues(alpha: 0.9),
       );
       _lightButtonIconColorScheme = _ButtonIconColorScheme(
-        normal: Colors.black.withOpacity(0.8956),
+        normal: Colors.black.withValues(alpha: 0.8956),
         hovered: Colors.white,
-        pressed: Colors.white.withOpacity(0.7),
-        disabled: Colors.black.withOpacity(0.3614),
+        pressed: Colors.white.withValues(alpha: 0.7),
+        disabled: Colors.black.withValues(alpha: 0.3614),
       );
       _darkButtonBgColorScheme = _ButtonBgColorScheme(
         normal: Colors.transparent,
         hovered: const Color(0xffC42B1C),
-        pressed: const Color(0xffC42B1C).withOpacity(0.9),
+        pressed: const Color(0xffC42B1C).withValues(alpha: 0.9),
       );
       _darkButtonIconColorScheme = _ButtonIconColorScheme(
         normal: Colors.white,
         hovered: Colors.white,
-        pressed: Colors.white.withOpacity(0.786),
-        disabled: Colors.black.withOpacity(0.3628),
+        pressed: Colors.white.withValues(alpha: 0.786),
+        disabled: Colors.black.withValues(alpha: 0.3628),
       );
     }
   }
@@ -66,25 +66,25 @@ class WindowCaptionButton extends StatefulWidget {
 
   _ButtonBgColorScheme _lightButtonBgColorScheme = _ButtonBgColorScheme(
     normal: Colors.transparent,
-    hovered: Colors.black.withOpacity(0.0373),
-    pressed: Colors.black.withOpacity(0.0241),
+    hovered: Colors.black.withValues(alpha: 0.0373),
+    pressed: Colors.black.withValues(alpha: 0.0241),
   );
   _ButtonIconColorScheme _lightButtonIconColorScheme = _ButtonIconColorScheme(
-    normal: Colors.black.withOpacity(0.8956),
-    hovered: Colors.black.withOpacity(0.8956),
-    pressed: Colors.black.withOpacity(0.6063),
-    disabled: Colors.black.withOpacity(0.3614),
+    normal: Colors.black.withValues(alpha: 0.8956),
+    hovered: Colors.black.withValues(alpha: 0.8956),
+    pressed: Colors.black.withValues(alpha: 0.6063),
+    disabled: Colors.black.withValues(alpha: 0.3614),
   );
   _ButtonBgColorScheme _darkButtonBgColorScheme = _ButtonBgColorScheme(
     normal: Colors.transparent,
-    hovered: Colors.white.withOpacity(0.0605),
-    pressed: Colors.white.withOpacity(0.0419),
+    hovered: Colors.white.withValues(alpha: 0.0605),
+    pressed: Colors.white.withValues(alpha: 0.0419),
   );
   _ButtonIconColorScheme _darkButtonIconColorScheme = _ButtonIconColorScheme(
     normal: Colors.white,
     hovered: Colors.white,
-    pressed: Colors.white.withOpacity(0.786),
-    disabled: Colors.black.withOpacity(0.3628),
+    pressed: Colors.white.withValues(alpha: 0.786),
+    disabled: Colors.black.withValues(alpha: 0.3628),
   );
 
   _ButtonBgColorScheme get buttonBgColorScheme => brightness != Brightness.dark
@@ -93,8 +93,8 @@ class WindowCaptionButton extends StatefulWidget {
 
   _ButtonIconColorScheme get buttonIconColorScheme =>
       brightness != Brightness.dark
-          ? _lightButtonIconColorScheme
-          : _darkButtonIconColorScheme;
+      ? _lightButtonIconColorScheme
+      : _darkButtonIconColorScheme;
 
   @override
   State<WindowCaptionButton> createState() => _WindowCaptionButtonState();
@@ -137,9 +137,7 @@ class _WindowCaptionButtonState extends State<WindowCaptionButton> {
         onTap: widget.onPressed,
         child: Container(
           constraints: const BoxConstraints(minWidth: 58, minHeight: 32),
-          decoration: BoxDecoration(
-            color: bgColor,
-          ),
+          decoration: BoxDecoration(color: bgColor),
           child: Center(
             child: SizedBox(
               width: 15,
@@ -187,24 +185,22 @@ class CloseIcon extends StatelessWidget {
   final Color color;
   @override
   Widget build(BuildContext context) => Align(
-        alignment: Alignment.topLeft,
-        child: Stack(
-          children: [
-            // Use rotated containers instead of a painter because it renders
-            // slightly crisper than a painter for some reason.
-            Transform.rotate(
-              angle: pi * .25,
-              child:
-                  Center(child: Container(width: 14, height: 1, color: color)),
-            ),
-            Transform.rotate(
-              angle: pi * -.25,
-              child:
-                  Center(child: Container(width: 14, height: 1, color: color)),
-            ),
-          ],
+    alignment: Alignment.topLeft,
+    child: Stack(
+      children: [
+        // Use rotated containers instead of a painter because it renders
+        // slightly crisper than a painter for some reason.
+        Transform.rotate(
+          angle: pi * .25,
+          child: Center(child: Container(width: 14, height: 1, color: color)),
         ),
-      );
+        Transform.rotate(
+          angle: pi * -.25,
+          child: Center(child: Container(width: 14, height: 1, color: color)),
+        ),
+      ],
+    ),
+  );
 }
 
 /// Maximize
@@ -226,10 +222,7 @@ class _MaximizePainter extends _IconPainter {
 
 /// Restore
 class RestoreIcon extends StatelessWidget {
-  const RestoreIcon({
-    super.key,
-    required this.color,
-  });
+  const RestoreIcon({super.key, required this.color});
   final Color color;
   @override
   Widget build(BuildContext context) => _AlignedPaint(_RestorePainter(color));
@@ -244,11 +237,7 @@ class _RestorePainter extends _IconPainter {
       ..drawRect(Rect.fromLTRB(0, 2, size.width - 2, size.height), p)
       ..drawLine(const Offset(2, 2), const Offset(2, 0), p)
       ..drawLine(const Offset(2, 0), Offset(size.width, 0), p)
-      ..drawLine(
-        Offset(size.width, 0),
-        Offset(size.width, size.height - 2),
-        p,
-      )
+      ..drawLine(Offset(size.width, 0), Offset(size.width, size.height - 2), p)
       ..drawLine(
         Offset(size.width, size.height - 2),
         Offset(size.width - 2, size.height - 2),

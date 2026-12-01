@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:libadwaita/libadwaita.dart';
+import 'package:material_ui/material_ui.dart';
 
 class MacOSCaptionButton extends StatefulWidget {
   const MacOSCaptionButton({
@@ -142,7 +142,7 @@ class FullscreenActiveButton extends CustomPainter {
 
     final paint0Fill = Paint()
       ..style = PaintingStyle.fill
-      ..color = const Color(0xff006400).withOpacity(1);
+      ..color = const Color(0xff006400).withValues(alpha: 1);
     canvas.drawPath(path_0, paint0Fill);
   }
 
@@ -173,7 +173,7 @@ class FullScreenInactiveButton extends CustomPainter {
 
     final paint0Fill = Paint()
       ..style = PaintingStyle.fill
-      ..color = const Color(0xff006400).withOpacity(1);
+      ..color = const Color(0xff006400).withValues(alpha: 1);
     canvas.drawPath(path_0, paint0Fill);
 
     final path_1 = Path()
@@ -193,7 +193,7 @@ class FullScreenInactiveButton extends CustomPainter {
 
     final paint1Fill = Paint()
       ..style = PaintingStyle.fill
-      ..color = const Color(0xff006400).withOpacity(1);
+      ..color = const Color(0xff006400).withValues(alpha: 1);
     canvas.drawPath(path_1, paint1Fill);
   }
 
@@ -209,7 +209,7 @@ class MinimizeButton extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final paint0Fill = Paint()
       ..style = PaintingStyle.fill
-      ..color = const Color(0xff995700).withOpacity(1);
+      ..color = const Color(0xff995700).withValues(alpha: 1);
     canvas.drawRect(Rect.fromLTWH(0, 0, size.width, size.height), paint0Fill);
   }
 
@@ -240,7 +240,7 @@ class CloseButton extends CustomPainter {
 
     final paint0Fill = Paint()
       ..style = PaintingStyle.fill
-      ..color = const Color(0xff4d0000).withOpacity(1);
+      ..color = const Color(0xff4d0000).withValues(alpha: 1);
     canvas.drawPath(path_0, paint0Fill);
   }
 

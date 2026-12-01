@@ -4,10 +4,10 @@ import 'dart:ui' show lerpDouble;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:libadwaita/src/utils/colors.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Examples can assume:
 // bool _lights = false;
@@ -308,20 +308,23 @@ class _AdwSwitchState extends State<AdwSwitch> with TickerProviderStateMixin {
       opacity: widget.onChanged == null ? _kAdwSwitchDisabledOpacity : 1.0,
       child: _AdwSwitchRenderObjectWidget(
         value: widget.value,
-        activeColor: widget.activeColor ??
+        activeColor:
+            widget.activeColor ??
             (switchTheme.thumbColor != null
-                ? switchTheme.thumbColor!.resolve({MaterialState.selected}) ??
-                    AdwDefaultColors.blue
+                ? switchTheme.thumbColor!.resolve({WidgetState.selected}) ??
+                      AdwDefaultColors.blue
                 : AdwDefaultColors.blue),
-        trackColor: widget.trackColor ??
+        trackColor:
+            widget.trackColor ??
             (switchTheme.trackColor != null
-                ? switchTheme.trackColor!.resolve({MaterialState.focused}) ??
-                    context.checkboxColor
+                ? switchTheme.trackColor!.resolve({WidgetState.focused}) ??
+                      context.checkboxColor
                 : context.checkboxColor),
-        thumbColor: widget.thumbColor ??
+        thumbColor:
+            widget.thumbColor ??
             (switchTheme.thumbColor != null
-                ? switchTheme.thumbColor!.resolve({MaterialState.focused}) ??
-                    Colors.white
+                ? switchTheme.thumbColor!.resolve({WidgetState.focused}) ??
+                      Colors.white
                 : Colors.white),
         onChanged: widget.onChanged,
         textDirection: Directionality.of(context),
@@ -401,26 +404,21 @@ const Duration _kToggleDuration = Duration(milliseconds: 200);
 
 class _RenderAdwSwitch extends RenderConstrainedBox {
   _RenderAdwSwitch({
-    required bool value,
-    required Color activeColor,
-    required Color trackColor,
+    required this._value,
+    required this._activeColor,
+    required this._trackColor,
     required Color thumbColor,
-    ValueChanged<bool>? onChanged,
-    required TextDirection textDirection,
+    this._onChanged,
+    required this._textDirection,
     required _AdwSwitchState state,
-  })  : _value = value,
-        _activeColor = activeColor,
-        _trackColor = trackColor,
-        _thumbPainter = AdwThumbPainter.switchThumb(color: thumbColor),
-        _onChanged = onChanged,
-        _textDirection = textDirection,
-        _state = state,
-        super(
-          additionalConstraints: const BoxConstraints.tightFor(
-            width: _kSwitchWidth,
-            height: _kSwitchHeight,
-          ),
-        ) {
+  }) : _thumbPainter = AdwThumbPainter.switchThumb(color: thumbColor),
+       _state = state,
+       super(
+         additionalConstraints: const BoxConstraints.tightFor(
+           width: _kSwitchWidth,
+           height: _kSwitchHeight,
+         ),
+       ) {
     state.position.addListener(markNeedsPaint);
     state._reaction.addListener(markNeedsPaint);
   }
@@ -603,34 +601,14 @@ class _RenderAdwSwitch extends RenderConstrainedBox {
 const Color _kThumbBorderColor = Color(0x0A000000);
 
 const List<BoxShadow> _kSwitchBoxShadows = <BoxShadow>[
-  BoxShadow(
-    color: Color(0x26000000),
-    offset: Offset(0, 3),
-    blurRadius: 8,
-  ),
-  BoxShadow(
-    color: Color(0x0F000000),
-    offset: Offset(0, 3),
-    blurRadius: 1,
-  ),
+  BoxShadow(color: Color(0x26000000), offset: Offset(0, 3), blurRadius: 8),
+  BoxShadow(color: Color(0x0F000000), offset: Offset(0, 3), blurRadius: 1),
 ];
 
 const List<BoxShadow> _kSliderBoxShadows = <BoxShadow>[
-  BoxShadow(
-    color: Color(0x26000000),
-    offset: Offset(0, 3),
-    blurRadius: 8,
-  ),
-  BoxShadow(
-    color: Color(0x29000000),
-    offset: Offset(0, 1),
-    blurRadius: 1,
-  ),
-  BoxShadow(
-    color: Color(0x1A000000),
-    offset: Offset(0, 3),
-    blurRadius: 1,
-  ),
+  BoxShadow(color: Color(0x26000000), offset: Offset(0, 3), blurRadius: 8),
+  BoxShadow(color: Color(0x29000000), offset: Offset(0, 1), blurRadius: 1),
+  BoxShadow(color: Color(0x1A000000), offset: Offset(0, 3), blurRadius: 1),
 ];
 
 /// Paints a gtk-style slider thumb or switch thumb.
@@ -678,10 +656,7 @@ class AdwThumbPainter {
     }
 
     canvas
-      ..drawRRect(
-        rrect.deflate(1.8),
-        Paint()..color = _kThumbBorderColor,
-      )
+      ..drawRRect(rrect.deflate(1.8), Paint()..color = _kThumbBorderColor)
       ..drawRRect(rrect.deflate(2.3), Paint()..color = color);
   }
 }

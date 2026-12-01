@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:libadwaita/src/widgets/adw/button.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Button that is usually placed inside an `AdwHeaderBar` widget.
 ///
@@ -28,10 +28,7 @@ class AdwHeaderButton extends StatelessWidget {
       padding: EdgeInsets.zero,
       onPressed: onPressed,
       isActive: isActive,
-      child: IconTheme.merge(
-        data: const IconThemeData(size: 17),
-        child: icon,
-      ),
+      child: IconTheme.merge(data: const IconThemeData(size: 17), child: icon),
     );
   }
 }

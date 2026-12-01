@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AdwPreferencesGroup extends StatelessWidget {
   const AdwPreferencesGroup({
@@ -10,8 +10,8 @@ class AdwPreferencesGroup extends StatelessWidget {
     this.description,
     this.descriptionStyle,
     this.padding = const EdgeInsets.symmetric(horizontal: 5),
-  })  : itemBuilder = null,
-        itemCount = null;
+  }) : itemBuilder = null,
+       itemCount = null;
 
   const AdwPreferencesGroup.builder({
     super.key,
@@ -88,7 +88,8 @@ class AdwPreferencesGroup extends StatelessWidget {
                 if (description != null)
                   Text(
                     description!,
-                    style: descriptionStyle ??
+                    style:
+                        descriptionStyle ??
                         Theme.of(context).textTheme.bodyMedium,
                   ),
                 const SizedBox(height: 12),

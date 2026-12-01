@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:libadwaita/src/widgets/adw/button.dart';
+import 'package:material_ui/material_ui.dart';
 
 const String _bothLabelAndLabelWidget = """
 Either use label or use labelWidget, both can't be assigned at once.""";
@@ -21,14 +21,14 @@ class AdwSidebar extends StatelessWidget {
     this.padding = const EdgeInsets.symmetric(vertical: 6, horizontal: 6),
     required List<AdwSidebarItem> children,
   }) : _childrenDelegate = List.generate(
-          children.length,
-          (index) => _AdwSidebarItemBuilder(
-            item: (context) => children[index],
-            isDrawer: isDrawer,
-            isSelected: index == currentIndex,
-            onSelected: () => onSelected(index),
-          ),
-        );
+         children.length,
+         (index) => _AdwSidebarItemBuilder(
+           item: (context) => children[index],
+           isDrawer: isDrawer,
+           isSelected: index == currentIndex,
+           onSelected: () => onSelected(index),
+         ),
+       );
 
   AdwSidebar.builder({
     super.key,
@@ -43,19 +43,20 @@ class AdwSidebar extends StatelessWidget {
       BuildContext context,
       int index,
       bool isSelected,
-    ) itemBuilder,
+    )
+    itemBuilder,
     required int itemCount,
-  })  : assert(itemCount >= 0, 'Item Count cannot not be negative!'),
-        _childrenDelegate = List.generate(
-          itemCount,
-          (index) => _AdwSidebarItemBuilder(
-            item: (context) =>
-                itemBuilder(context, index, currentIndex == index),
-            isSelected: currentIndex == index,
-            isDrawer: isDrawer,
-            onSelected: () => onSelected(index),
-          ),
-        );
+  }) : assert(itemCount >= 0, 'Item Count cannot not be negative!'),
+       _childrenDelegate = List.generate(
+         itemCount,
+         (index) => _AdwSidebarItemBuilder(
+           item: (context) =>
+               itemBuilder(context, index, currentIndex == index),
+           isSelected: currentIndex == index,
+           isDrawer: isDrawer,
+           onSelected: () => onSelected(index),
+         ),
+       );
 
   /// The current index of the item selected.
   final int? currentIndex;
@@ -91,7 +92,7 @@ class AdwSidebar extends StatelessWidget {
     return Container(
       constraints: BoxConstraints(maxWidth: width),
       decoration: BoxDecoration(
-        color: color ?? Theme.of(context).colorScheme.background,
+        color: color ?? Theme.of(context).colorScheme.surface,
       ),
       child: ListView(
         controller: controller,
@@ -113,10 +114,7 @@ class AdwSidebarItem {
     this.labelStyle,
     this.labelWidget,
     this.leading,
-  }) : assert(
-          labelWidget != null || label != null,
-          _bothLabelAndLabelWidget,
-        );
+  }) : assert(labelWidget != null || label != null, _bothLabelAndLabelWidget);
 
   /// The key of the sidebar item child.
   final Key? key;
@@ -185,10 +183,7 @@ class _AdwSidebarItemBuilder extends StatelessWidget {
           currentItem.labelWidget ??
               Text(
                 currentItem.label!,
-                style: currentItem.labelStyle ??
-                    const TextStyle(
-                      fontSize: 15,
-                    ),
+                style: currentItem.labelStyle ?? const TextStyle(fontSize: 15),
               ),
         ],
       ),

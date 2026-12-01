@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:libadwaita/src/animations/slide_hide.dart';
 import 'package:libadwaita/src/controllers/flap_controller.dart';
 import 'package:libadwaita/src/internal/window_resize_listener.dart';
 import 'package:libadwaita/src/utils/colors.dart';
+import 'package:material_ui/material_ui.dart';
 
 enum FoldPolicy { never, always, auto }
 
@@ -57,8 +57,8 @@ class AdwFlap extends StatefulWidget {
     this.controller,
     FlapStyle? style,
     FlapOptions? options,
-  })  : style = style ?? const FlapStyle(),
-        options = options ?? const FlapOptions();
+  }) : style = style ?? const FlapStyle(),
+       options = options ?? const FlapOptions();
 
   /// The flap widget itself, Mainly is a `AdwSidebar` instance
   final Widget flap;
@@ -123,9 +123,7 @@ class _AdwFlapState extends State<AdwFlap> {
     // probably shouldn;t do this but no one is looking :P
     _controller.context = context;
 
-    final content = Expanded(
-      child: widget.child,
-    );
+    final content = Expanded(child: widget.child);
 
     final flap = SlideHide(
       isHidden: _controller.shouldHide(),
@@ -137,11 +135,9 @@ class _AdwFlapState extends State<AdwFlap> {
       ),
     );
 
-    final separator = widget.style.separator ??
-        Container(
-          width: 1,
-          color: context.borderColor,
-        );
+    final separator =
+        widget.style.separator ??
+        Container(width: 1, color: context.borderColor);
 
     final children = [flap, separator, content];
 
@@ -152,8 +148,9 @@ class _AdwFlapState extends State<AdwFlap> {
     if (!widget.options.visible) widget.controller?.close();
 
     return WindowResizeListener(
-      onResize: (Size size) =>
-          WidgetsBinding.instance.addPostFrameCallback((_) {
+      onResize: (Size size) => WidgetsBinding.instance.addPostFrameCallback((
+        _,
+      ) {
         // The stuff that happens when the window is resized
         // We check for the mobile state and update it on every resize
         // Do nothin if FoldPolicy is never / always, because they are not
