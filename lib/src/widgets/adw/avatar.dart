@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// This enum represents all possible
 /// color combinations a `AdwAvatar` widget
@@ -20,7 +20,7 @@ enum AdwColors {
   violet,
   beige,
   brown,
-  gray
+  gray,
 }
 
 extension AvatarColorsExtension on AdwColors? {
@@ -51,101 +51,59 @@ class AdwAvatarColorPalette {
   static const _palette = {
     AdwColors.blue: AdwAvatarColor(
       foregroundColor: Color(0xFFcfe1f5),
-      backgroundGradient: [
-        Color(0xFF83b6ec),
-        Color(0xFF337fdc),
-      ],
+      backgroundGradient: [Color(0xFF83b6ec), Color(0xFF337fdc)],
     ),
     AdwColors.cyan: AdwAvatarColor(
       foregroundColor: Color(0xFFcaeaf2),
-      backgroundGradient: [
-        Color(0xFF7ad9f1),
-        Color(0xFF0f9ac8),
-      ],
+      backgroundGradient: [Color(0xFF7ad9f1), Color(0xFF0f9ac8)],
     ),
     AdwColors.green: AdwAvatarColor(
       foregroundColor: Color(0xFFcef8d8),
-      backgroundGradient: [
-        Color(0xFF8de6b1),
-        Color(0xFF29ae74),
-      ],
+      backgroundGradient: [Color(0xFF8de6b1), Color(0xFF29ae74)],
     ),
     AdwColors.lime: AdwAvatarColor(
       foregroundColor: Color(0xFFe6f9d7),
-      backgroundGradient: [
-        Color(0xFFb5e98a),
-        Color(0xFF6ab85b),
-      ],
+      backgroundGradient: [Color(0xFFb5e98a), Color(0xFF6ab85b)],
     ),
     AdwColors.yellow: AdwAvatarColor(
       foregroundColor: Color(0xFFf9f4e1),
-      backgroundGradient: [
-        Color(0xFFf8e359),
-        Color(0xFFd29d09),
-      ],
+      backgroundGradient: [Color(0xFFf8e359), Color(0xFFd29d09)],
     ),
     AdwColors.gold: AdwAvatarColor(
       foregroundColor: Color(0xFFffead1),
-      backgroundGradient: [
-        Color(0xFFffcb62),
-        Color(0xFFd68400),
-      ],
+      backgroundGradient: [Color(0xFFffcb62), Color(0xFFd68400)],
     ),
     AdwColors.orange: AdwAvatarColor(
       foregroundColor: Color(0xFFffe5c5),
-      backgroundGradient: [
-        Color(0xFFffa95a),
-        Color(0xFFed5b00),
-      ],
+      backgroundGradient: [Color(0xFFffa95a), Color(0xFFed5b00)],
     ),
     AdwColors.raspberry: AdwAvatarColor(
       foregroundColor: Color(0xFFf8d2ce),
-      backgroundGradient: [
-        Color(0xFFf78773),
-        Color(0xFFe62d42),
-      ],
+      backgroundGradient: [Color(0xFFf78773), Color(0xFFe62d42)],
     ),
     AdwColors.magenta: AdwAvatarColor(
       foregroundColor: Color(0xFFfac7de),
-      backgroundGradient: [
-        Color(0xFFe973ab),
-        Color(0xFFe33b6a),
-      ],
+      backgroundGradient: [Color(0xFFe973ab), Color(0xFFe33b6a)],
     ),
     AdwColors.purple: AdwAvatarColor(
       foregroundColor: Color(0xFFe7c2e8),
-      backgroundGradient: [
-        Color(0xFFcb78d4),
-        Color(0xFF9945b5),
-      ],
+      backgroundGradient: [Color(0xFFcb78d4), Color(0xFF9945b5)],
     ),
     AdwColors.violet: AdwAvatarColor(
       foregroundColor: Color(0xFFd5d2f5),
-      backgroundGradient: [
-        Color(0xFF9e91e8),
-        Color(0xFF7a59ca),
-      ],
+      backgroundGradient: [Color(0xFF9e91e8), Color(0xFF7a59ca)],
     ),
     AdwColors.beige: AdwAvatarColor(
       foregroundColor: Color(0xFFf2eade),
-      backgroundGradient: [
-        Color(0xFFe3cf9c),
-        Color(0xFFb08952),
-      ],
+      backgroundGradient: [Color(0xFFe3cf9c), Color(0xFFb08952)],
     ),
     AdwColors.brown: AdwAvatarColor(
       foregroundColor: Color(0xFFe5d6ca),
-      backgroundGradient: [
-        Color(0xFFbe916d),
-        Color(0xFF785336),
-      ],
+      backgroundGradient: [Color(0xFFbe916d), Color(0xFF785336)],
     ),
     AdwColors.gray: AdwAvatarColor(
       foregroundColor: Color(0xFFd8d7d3),
-      backgroundGradient: [
-        Color(0xFFc0bfbc),
-        Color(0xFF6e6d71),
-      ],
+      backgroundGradient: [Color(0xFFc0bfbc), Color(0xFF6e6d71)],
     ),
   };
 
@@ -194,10 +152,7 @@ class AdwAvatar extends StatelessWidget {
     final words = text.trim().split(RegExp(' +')).take(2);
 
     // Pick the first letters of the words stored and join them in a string.
-    final letters = words.fold(
-      '',
-      (value, element) => '$value${element[0]}',
-    );
+    final letters = words.fold('', (value, element) => '$value${element[0]}');
 
     return AdwAvatar(
       key: key,
@@ -237,10 +192,7 @@ class AdwAvatar extends StatelessWidget {
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           image: backgroundImage != null
-              ? DecorationImage(
-                  image: backgroundImage!,
-                  fit: BoxFit.cover,
-                )
+              ? DecorationImage(image: backgroundImage!, fit: BoxFit.cover)
               : null,
           gradient: LinearGradient(
             colors: colorPalette.backgroundGradient,

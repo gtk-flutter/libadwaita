@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:libadwaita/src/utils/colors.dart';
+import 'package:material_ui/material_ui.dart';
 
 @Deprecated('Use GtkStackSidebar instead')
 class AdwStackSidebar {}
@@ -64,27 +64,25 @@ class _GtkStackSidebarState extends State<GtkStackSidebar> {
       SchedulerBinding.instance.addPostFrameCallback((_) async {
         final child = Scaffold(
           body: widget.fullContentBuilder != null
-              ? widget.fullContentBuilder!(
-                  widget.contentIndex,
-                  widget.content,
-                ) as Widget?
+              ? widget.fullContentBuilder!(widget.contentIndex, widget.content)
+                    as Widget?
               : widget.content,
         );
         // sets _popupNotOpen to true after popup is closed
         await Navigator.of(context)
             .push<void>(
-          widget.pageRoute?.call(child) ??
-              MaterialPageRoute(
-                builder: (BuildContext context) => child,
-                fullscreenDialog: true,
-              ),
-        )
+              widget.pageRoute?.call(child) ??
+                  MaterialPageRoute(
+                    builder: (BuildContext context) => child,
+                    fullscreenDialog: true,
+                  ),
+            )
             .then((_) {
-          // less code than wapping in a WillPopScope
-          _popupNotOpen = true;
-          // preserves value if screen canSplitPanes
-          if (!canSplitPanes) widget.onContentPopupClosed();
-        });
+              // less code than wapping in a WillPopScope
+              _popupNotOpen = true;
+              // preserves value if screen canSplitPanes
+              if (!canSplitPanes) widget.onContentPopupClosed();
+            });
       });
     }
   }
@@ -92,8 +90,9 @@ class _GtkStackSidebarState extends State<GtkStackSidebar> {
   /// closes popup wind
   void _closePopup() {
     if (!_popupNotOpen) {
-      SchedulerBinding.instance
-          .addPostFrameCallback((_) => Navigator.pop(context));
+      SchedulerBinding.instance.addPostFrameCallback(
+        (_) => Navigator.pop(context),
+      );
     }
   }
 
@@ -102,25 +101,16 @@ class _GtkStackSidebarState extends State<GtkStackSidebar> {
     if (canSplitPanes) {
       _closePopup();
       final content = <Widget>[
-        SizedBox(
-          width: widget.sidebarWidth,
-          child: widget.sidebar,
-        ),
+        SizedBox(width: widget.sidebarWidth, child: widget.sidebar),
         widget.separator ?? Container(width: 1, color: context.borderColor),
         Flexible(child: widget.content),
       ];
-      return Row(
-        children: content,
-      );
+      return Row(children: content);
     } else {
       loadContentPage(context);
       return Flex(
         direction: Axis.horizontal,
-        children: [
-          Expanded(
-            child: widget.sidebar,
-          ),
-        ],
+        children: [Expanded(child: widget.sidebar)],
       );
     }
   }

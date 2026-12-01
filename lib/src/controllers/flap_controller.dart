@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:libadwaita/src/widgets/adw/flap.dart';
+import 'package:material_ui/material_ui.dart';
 
 class FlapController extends ChangeNotifier {
   FlapController([this.key]);

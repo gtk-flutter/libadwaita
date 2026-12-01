@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:libadwaita/src/widgets/widgets.dart';
+import 'package:material_ui/material_ui.dart';
 
 @Deprecated('Use GtkToggleButton instead')
 class AdwToggleButton {}

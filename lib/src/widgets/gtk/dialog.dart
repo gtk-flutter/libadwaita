@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:libadwaita/src/widgets/widgets.dart';
 import 'package:libadwaita_core/libadwaita_core.dart';
+import 'package:material_ui/material_ui.dart';
 
 class GtkDialog extends StatelessWidget {
   const GtkDialog({
@@ -58,11 +58,9 @@ class GtkDialog extends StatelessWidget {
       child: ClipRRect(
         borderRadius: BorderRadius.circular(12),
         child: ConstrainedBox(
-          constraints: constraints ??
-              BoxConstraints(
-                maxWidth: width ?? 600,
-                maxHeight: height ?? 600,
-              ),
+          constraints:
+              constraints ??
+              BoxConstraints(maxWidth: width ?? 600, maxHeight: height ?? 600),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -70,12 +68,11 @@ class GtkDialog extends StatelessWidget {
                 title: title,
                 start: start ?? [],
                 end: end ?? [],
-                actions: actions ??
-                    AdwActions(
-                      onClose: Navigator.of(context).pop,
-                    ),
+                actions:
+                    actions ?? AdwActions(onClose: Navigator.of(context).pop),
                 controls: controls,
-                style: headerBarStyle ??
+                style:
+                    headerBarStyle ??
                     const HeaderBarStyle(
                       autoPositionWindowButtons: false,
                       isTransparent: true,

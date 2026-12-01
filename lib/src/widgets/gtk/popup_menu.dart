@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:libadwaita/src/widgets/widgets.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:popover_gtk/popover_gtk.dart';
 
 @Deprecated('Use GtkPopupMenu instead')
@@ -44,10 +44,8 @@ class _GtkPopupMenuState extends State<GtkPopupMenu> {
           context: context,
           arrowHeight: 14,
           barrierColor: Colors.transparent,
-          bodyBuilder: (_) => Padding(
-            padding: const EdgeInsets.all(4),
-            child: widget.body,
-          ),
+          bodyBuilder: (_) =>
+              Padding(padding: const EdgeInsets.all(4), child: widget.body),
           width: widget.popupWidth,
           height: widget.popupHeight,
           backgroundColor: Theme.of(context).cardColor,

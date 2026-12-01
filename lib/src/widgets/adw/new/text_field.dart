@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AdwTextField extends StatelessWidget {
   const AdwTextField({
@@ -53,10 +53,7 @@ class AdwTextField extends StatelessWidget {
               )
             : null,
         suffixIcon: icon != null
-            ? Icon(
-                icon,
-                color: Theme.of(context).textTheme.displayLarge?.color,
-              )
+            ? Icon(icon, color: Theme.of(context).textTheme.displayLarge?.color)
             : null,
       ),
       onChanged: onChanged,

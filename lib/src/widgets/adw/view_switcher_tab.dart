@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:libadwaita/libadwaita.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AdwViewSwitcherTab extends StatelessWidget {
   const AdwViewSwitcherTab({
@@ -38,8 +38,9 @@ class AdwViewSwitcherTab extends StatelessWidget {
       constraints: isDesktop
           ? const BoxConstraints(minWidth: 120, maxHeight: 38)
           : const BoxConstraints(minWidth: 75),
-      margin:
-          isDesktop ? const EdgeInsets.fromLTRB(0, 6, 3, 6) : EdgeInsets.zero,
+      margin: isDesktop
+          ? const EdgeInsets.fromLTRB(0, 6, 3, 6)
+          : EdgeInsets.zero,
       onPressed: onSelected,
       isActive: isSelected,
       textStyle: TextStyle(fontSize: isDesktop ? null : 11),
@@ -51,13 +52,11 @@ class AdwViewSwitcherTab extends StatelessWidget {
             Stack(
               children: [
                 Padding(
-                  padding: paddingIcon ??
+                  padding:
+                      paddingIcon ??
                       (isDesktop
                           ? const EdgeInsets.only(top: 4, bottom: 4, right: 8)
-                          : const EdgeInsets.only(
-                              right: 4,
-                              left: 4,
-                            )),
+                          : const EdgeInsets.only(right: 4, left: 4)),
                   child: Icon(data.icon, size: 17),
                 ),
                 if (data.badge != null)
@@ -106,10 +105,7 @@ class _AdwViewSwitcherTabLayout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return isRow
-        ? Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: children,
-          )
+        ? Row(mainAxisAlignment: MainAxisAlignment.center, children: children)
         : Column(
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,

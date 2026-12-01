@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:libadwaita/src/controllers/flap_controller.dart';
 import 'package:libadwaita/src/utils/colors.dart';
 import 'package:libadwaita/src/widgets/widgets.dart';
 import 'package:libadwaita_core/libadwaita_core.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AdwScaffold extends StatefulWidget {
   const AdwScaffold({
@@ -13,7 +13,8 @@ class AdwScaffold extends StatefulWidget {
     this.flapStyle,
     this.flapOptions,
     this.flapController,
-    @Deprecated('headerbar is deprecated, use the properties separately') AdwHeaderBar? Function(Widget?)? headerbar,
+    @Deprecated('headerbar is deprecated, use the properties separately')
+    AdwHeaderBar? Function(Widget?)? headerbar,
     this.viewSwitcher,
     this.viewSwitcherConstraint,
     this.headerBarStyle,
@@ -62,17 +63,16 @@ class _AdwScaffoldState extends State<AdwScaffold> {
 
   @override
   Widget build(BuildContext context) {
-    final isMobile = MediaQuery.of(context).size.width <= (widget.viewSwitcherConstraint ?? 600);
+    final isMobile =
+        MediaQuery.of(context).size.width <=
+        (widget.viewSwitcherConstraint ?? 600);
     final isFlapVisible = widget.flap != null;
     final isViewSwitcherVisible = widget.viewSwitcher != null;
 
     final flap = isFlapVisible
         ? SizedBox(
             width: 200,
-            child: Drawer(
-              elevation: 25,
-              child: widget.flap!(true),
-            ),
+            child: Drawer(elevation: 25, child: widget.flap!(true)),
           )
         : null;
 
@@ -82,7 +82,9 @@ class _AdwScaffoldState extends State<AdwScaffold> {
           AdwHeaderBar(
             actions: widget.actions,
             controls: widget.controls,
-            title: isViewSwitcherVisible && !isMobile ? widget.viewSwitcher : widget.title,
+            title: isViewSwitcherVisible && !isMobile
+                ? widget.viewSwitcher
+                : widget.title,
             end: widget.end ?? [],
             start: widget.start ?? [],
             style: widget.headerBarStyle ?? const HeaderBarStyle(),
@@ -90,8 +92,16 @@ class _AdwScaffoldState extends State<AdwScaffold> {
           Expanded(
             child: Scaffold(
               key: widget.scaffoldKey,
-              drawerEnableOpenDragGesture: _flapController?.shouldEnableDrawerGesture(FlapPosition.start) ?? false,
-              endDrawerEnableOpenDragGesture: _flapController?.shouldEnableDrawerGesture(FlapPosition.end) ?? false,
+              drawerEnableOpenDragGesture:
+                  _flapController?.shouldEnableDrawerGesture(
+                    FlapPosition.start,
+                  ) ??
+                  false,
+              endDrawerEnableOpenDragGesture:
+                  _flapController?.shouldEnableDrawerGesture(
+                    FlapPosition.end,
+                  ) ??
+                  false,
               onDrawerChanged: _flapController?.onDrawerChanged,
               drawer: flap,
               endDrawer: flap,
@@ -106,24 +116,22 @@ class _AdwScaffoldState extends State<AdwScaffold> {
                   : widget.body,
               bottomNavigationBar: isViewSwitcherVisible && isMobile
                   ? Container(
-                      height: widget.headerBarStyle != null ? widget.headerBarStyle!.height : 51,
+                      height: widget.headerBarStyle != null
+                          ? widget.headerBarStyle!.height
+                          : 51,
                       decoration: BoxDecoration(
                         border: Border(
-                          top: BorderSide(
-                            color: context.borderColor,
-                          ),
+                          top: BorderSide(color: context.borderColor),
                         ),
                       ),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
-                        children: [
-                          widget.viewSwitcher!,
-                        ],
+                        children: [widget.viewSwitcher!],
                       ),
                     )
                   : null,
             ),
-          )
+          ),
         ],
       ),
     );

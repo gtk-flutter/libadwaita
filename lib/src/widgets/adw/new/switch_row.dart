@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:libadwaita/libadwaita.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AdwSwitchRow extends StatefulWidget {
   const AdwSwitchRow({
@@ -57,10 +57,7 @@ class _AdwSwitchRowState extends State<AdwSwitchRow> {
         title: widget.title,
         contentPadding: widget.contentPadding,
         onActivated: () => widget.onChanged(!widget.value),
-        end: AdwSwitch(
-          value: widget.value,
-          onChanged: widget.onChanged,
-        ),
+        end: AdwSwitch(value: widget.value, onChanged: widget.onChanged),
       ),
     );
   }

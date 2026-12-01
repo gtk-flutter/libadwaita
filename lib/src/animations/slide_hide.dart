@@ -29,8 +29,10 @@ class _SlideHideState extends State<SlideHide>
       duration: const Duration(milliseconds: 300),
     );
 
-    widthAnimation = Tween<double>(begin: widget.width, end: 0)
-        .animate(CurvedAnimation(parent: _controller, curve: Curves.ease));
+    widthAnimation = Tween<double>(
+      begin: widget.width,
+      end: 0,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.ease));
 
     animate();
     super.initState();

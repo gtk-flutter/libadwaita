@@ -5,8 +5,8 @@
 ### How to test
 * Run below command in the terminal
 ```sh
-flutter pub get;
-cd example;
+dart pub get
+cd example
 flutter create .
 ``` 
 * Now test example using `flutter run` or by tapping on the debug icon on your favorite IDE.

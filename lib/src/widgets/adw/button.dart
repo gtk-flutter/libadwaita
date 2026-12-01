@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:libadwaita/src/utils/colors.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Set of status that a [AdwButton] widget can be at any given time.
 enum AdwButtonStatus { enabled, active, enabledHovered, activeHovered, tapDown }
@@ -38,19 +38,14 @@ class AdwButton extends StatefulWidget {
     this.backgroundColor,
     this.backgroundColorBuilder = defaultBackgroundColorBuilder,
     this.constraints = defaultButtonConstrains,
-    this.borderRadius = const BorderRadius.all(
-      Radius.circular(6),
-    ),
+    this.borderRadius = const BorderRadius.all(Radius.circular(6)),
     this.border,
     this.shape = BoxShape.rectangle,
     this.boxShadow,
     this.animationDuration = const Duration(milliseconds: 200),
     this.animationCurve = Curves.easeOutQuad,
     this.isActive = false,
-  }) : assert(
-          builder != null || child != null,
-          _bothBuilderAndChildError,
-        );
+  }) : assert(builder != null || child != null, _bothBuilderAndChildError);
 
   AdwButton.circular({
     super.key,
@@ -69,10 +64,10 @@ class AdwButton extends StatefulWidget {
     this.animationDuration = const Duration(milliseconds: 200),
     this.animationCurve = Curves.easeOutQuad,
     this.isActive = false,
-  })  : assert(builder != null || child != null, _bothBuilderAndChildError),
-        constraints = BoxConstraints.tightFor(width: size, height: size),
-        shape = BoxShape.circle,
-        borderRadius = null;
+  }) : assert(builder != null || child != null, _bothBuilderAndChildError),
+       constraints = BoxConstraints.tightFor(width: size, height: size),
+       shape = BoxShape.circle,
+       borderRadius = null;
 
   const AdwButton.pill({
     super.key,
@@ -91,11 +86,9 @@ class AdwButton extends StatefulWidget {
     this.animationDuration = const Duration(milliseconds: 200),
     this.animationCurve = Curves.easeOutQuad,
     this.isActive = false,
-  })  : borderRadius = const BorderRadius.all(
-          Radius.circular(9999),
-        ),
-        shape = BoxShape.rectangle,
-        assert(builder != null || child != null, _bothBuilderAndChildError);
+  }) : borderRadius = const BorderRadius.all(Radius.circular(9999)),
+       shape = BoxShape.rectangle,
+       assert(builder != null || child != null, _bothBuilderAndChildError);
 
   const AdwButton.flat({
     super.key,
@@ -108,17 +101,15 @@ class AdwButton extends StatefulWidget {
     this.backgroundColor,
     this.backgroundColorBuilder = flatBackgroundColorBuilder,
     this.constraints = defaultButtonConstrains,
-    this.borderRadius = const BorderRadius.all(
-      Radius.circular(6),
-    ),
+    this.borderRadius = const BorderRadius.all(Radius.circular(6)),
     this.border,
     this.shape = BoxShape.rectangle,
     this.boxShadow,
     this.animationDuration = const Duration(milliseconds: 200),
     this.animationCurve = Curves.easeOutQuad,
     this.isActive = false,
-  })  : opaque = false,
-        assert(builder != null || child != null, _bothBuilderAndChildError);
+  }) : opaque = false,
+       assert(builder != null || child != null, _bothBuilderAndChildError);
 
   static const defaultButtonConstrains = BoxConstraints(
     minHeight: 24,
@@ -240,11 +231,7 @@ class AdwButton extends StatefulWidget {
     bool opaque = false,
   }) {
     return (backgroundColor ?? (context.isDark ? Colors.black : Colors.white))
-        .resolveFlatAdwButtonColor(
-      context,
-      status,
-      opaque: opaque,
-    );
+        .resolveFlatAdwButtonColor(context, status, opaque: opaque);
   }
 
   @override
@@ -257,8 +244,9 @@ class _AdwButtonState extends State<AdwButton> {
   @override
   void initState() {
     super.initState();
-    _status =
-        widget.isActive ? AdwButtonStatus.active : AdwButtonStatus.enabled;
+    _status = widget.isActive
+        ? AdwButtonStatus.active
+        : AdwButtonStatus.enabled;
   }
 
   @override
@@ -273,8 +261,9 @@ class _AdwButtonState extends State<AdwButton> {
           ? AdwButtonStatus.activeHovered
           : AdwButtonStatus.enabledHovered;
     } else {
-      _status =
-          widget.isActive ? AdwButtonStatus.active : AdwButtonStatus.enabled;
+      _status = widget.isActive
+          ? AdwButtonStatus.active
+          : AdwButtonStatus.enabled;
     }
   }
 
@@ -321,12 +310,9 @@ class _AdwButtonState extends State<AdwButton> {
                 fontWeight: FontWeight.w500,
                 fontSize: 14.6,
               ).merge(widget.textStyle),
-              child: widget.child ??
-                  widget.builder!(
-                    context,
-                    _status,
-                    widget.child,
-                  ),
+              child:
+                  widget.child ??
+                  widget.builder!(context, _status, widget.child),
             ),
           ),
         ),
@@ -344,28 +330,28 @@ extension _AdwButtonBackgroundColor on Color {
     if (opaque) {
       switch (status) {
         case AdwButtonStatus.enabled:
-          return withOpacity(1);
+          return withValues(alpha: 1);
         case AdwButtonStatus.enabledHovered:
-          return withOpacity(context.isDark ? 0.85 : 0.88);
+          return withValues(alpha: context.isDark ? 0.85 : 0.88);
         case AdwButtonStatus.active:
-          return withOpacity(context.isDark ? 0.80 : 0.84);
+          return withValues(alpha: context.isDark ? 0.80 : 0.84);
         case AdwButtonStatus.activeHovered:
-          return withOpacity(context.isDark ? 0.76 : 0.80);
+          return withValues(alpha: context.isDark ? 0.76 : 0.80);
         case AdwButtonStatus.tapDown:
-          return withOpacity(context.isDark ? 0.75 : 0.80);
+          return withValues(alpha: context.isDark ? 0.75 : 0.80);
       }
     } else {
       switch (status) {
         case AdwButtonStatus.enabled:
-          return withOpacity(context.isDark ? 0.10 : 0.08);
+          return withValues(alpha: context.isDark ? 0.10 : 0.08);
         case AdwButtonStatus.enabledHovered:
-          return withOpacity(context.isDark ? 0.15 : 0.12);
+          return withValues(alpha: context.isDark ? 0.15 : 0.12);
         case AdwButtonStatus.active:
-          return withOpacity(context.isDark ? 0.20 : 0.16);
+          return withValues(alpha: context.isDark ? 0.20 : 0.16);
         case AdwButtonStatus.activeHovered:
-          return withOpacity(context.isDark ? 0.24 : 0.20);
+          return withValues(alpha: context.isDark ? 0.24 : 0.20);
         case AdwButtonStatus.tapDown:
-          return withOpacity(context.isDark ? 0.25 : 0.20);
+          return withValues(alpha: context.isDark ? 0.25 : 0.20);
       }
     }
   }
@@ -377,13 +363,13 @@ extension _AdwButtonBackgroundColor on Color {
   }) {
     switch (status) {
       case AdwButtonStatus.enabledHovered:
-        return withOpacity(context.isDark ? 0.07 : 0.056);
+        return withValues(alpha: context.isDark ? 0.07 : 0.056);
       case AdwButtonStatus.active:
-        return withOpacity(context.isDark ? 0.10 : 0.08);
+        return withValues(alpha: context.isDark ? 0.10 : 0.08);
       case AdwButtonStatus.activeHovered:
-        return withOpacity(context.isDark ? 0.13 : 0.105);
+        return withValues(alpha: context.isDark ? 0.13 : 0.105);
       case AdwButtonStatus.tapDown:
-        return withOpacity(context.isDark ? 0.19 : 0.128);
+        return withValues(alpha: context.isDark ? 0.19 : 0.128);
       case AdwButtonStatus.enabled:
         return null;
     }
