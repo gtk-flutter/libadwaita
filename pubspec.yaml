@@ -1,7 +1,7 @@
 name: libadwaita
 description: Libadwaita's widgets for Flutter.
  Following Gnome HIG and available on all platforms.
-version: 3.0.0
+version: 3.1.0
 homepage: https://github.com/gtk-flutter/libadwaita
 
 environment:
@@ -25,7 +25,7 @@ dependencies:
   libadwaita_core: ">=0.5.4 <2.0.0"
   material_ui: ^1.12.0
   package_info_plus: ">=8.0.0 <11.0.0"
-  popover_gtk: ">=0.2.6+3 <1.0.0"
+  popover: ^0.5.1
   url_launcher: ">=6.1.11 <7.0.0"
 
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.1.0
+
+* Replace `popover_gtk` with upstream `popover: ^0.5.1` (fixes `No MaterialLocalizations found` in `GtkPopupMenu` and `AdwComboButton` on Flutter 3.50+)
+
 ## 3.0.0
 
 * Require Flutter >=3.47.0 / Dart >=3.13.0 and migrate to `package:material_ui`
