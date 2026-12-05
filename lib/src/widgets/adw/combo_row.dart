@@ -1,6 +1,6 @@
 import 'package:libadwaita/libadwaita.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:popover_gtk/popover_gtk.dart';
+import 'package:popover/popover.dart';
 
 class AdwComboRow extends StatefulWidget {
   const AdwComboRow({
@@ -153,39 +153,46 @@ class _AdwComboButtonState extends State<AdwComboButton> {
   void show() {
     showPopover(
       context: context,
-      arrowHeight: 14,
-      barrierColor: Colors.transparent,
-      shadow: [BoxShadow(color: context.borderColor, blurRadius: 6)],
-      bodyBuilder: (_) => SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: List.generate(
-            widget.choices.length,
-            (int index) => AdwButton.flat(
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Flexible(
-                    child: Text(
-                      widget.choices[index],
-                      overflow: TextOverflow.ellipsis,
+      style: PopoverStyle(
+        arrowStyle: PopoverArrowStyle.triangle,
+        transition: PopoverTransition.other,
+        arrowHeight: 14,
+        barrierColor: Colors.transparent,
+        shadow: [BoxShadow(color: context.borderColor, blurRadius: 6)],
+        backgroundColor: Theme.of(context).cardColor,
+      ),
+      bodyBuilder: (_) => Material(
+        type: MaterialType.transparency,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: List.generate(
+              widget.choices.length,
+              (int index) => AdwButton.flat(
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Flexible(
+                      child: Text(
+                        widget.choices[index],
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
-                  ),
-                  if (index == widget.selectedIndex)
-                    const Icon(Icons.check, size: 20),
-                ],
+                    if (index == widget.selectedIndex)
+                      const Icon(Icons.check, size: 20),
+                  ],
+                ),
+                onPressed: () {
+                  widget.onSelected(index);
+                  setState(() {});
+                  Navigator.of(context).pop();
+                },
               ),
-              onPressed: () {
-                widget.onSelected(index);
-                setState(() {});
-                Navigator.of(context).pop();
-              },
             ),
           ),
         ),
       ),
       width: 200,
-      backgroundColor: Theme.of(context).cardColor,
     ).whenComplete(() => setState(() => active = false));
   }
 }

@@ -1,6 +1,6 @@
 import 'package:libadwaita/src/widgets/widgets.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:popover_gtk/popover_gtk.dart';
+import 'package:popover/popover.dart';
 
 @Deprecated('Use GtkPopupMenu instead')
 class AdwPopupMenu {}
@@ -42,13 +42,22 @@ class _GtkPopupMenuState extends State<GtkPopupMenu> {
         setState(() => isActive = true);
         showPopover(
           context: context,
-          arrowHeight: 14,
-          barrierColor: Colors.transparent,
-          bodyBuilder: (_) =>
-              Padding(padding: const EdgeInsets.all(4), child: widget.body),
+          style: PopoverStyle(
+            arrowStyle: PopoverArrowStyle.triangle,
+            transition: PopoverTransition.other,
+            arrowHeight: 14,
+            barrierColor: Colors.transparent,
+            backgroundColor: Theme.of(context).cardColor,
+          ),
+          bodyBuilder: (_) => Material(
+            type: MaterialType.transparency,
+            child: Padding(
+              padding: const EdgeInsets.all(4),
+              child: widget.body,
+            ),
+          ),
           width: widget.popupWidth,
           height: widget.popupHeight,
-          backgroundColor: Theme.of(context).cardColor,
         ).whenComplete(() => setState(() => isActive = false));
       },
     );
